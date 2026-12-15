@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Đinh Liêm Thanh – Mr. Chú Ơi | Personal Profile">
+  <title>Đinh Liêm Thanh | Mr. Chú Ơi</title>
+  <style>
+    :root {
+      --gold: #e7c46a;
+      --gold-2: #b38b39;
+      --bg: #080808;
+      --panel: #141414;
+      --muted: #aaa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: #eee;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(179,139,57,.16), transparent 42%),
+        var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 58px 18px 42px;
+      background: radial-gradient(circle at top, #453315 0, #17130d 38%, #080808 78%);
+      border-bottom: 1px solid var(--gold-2);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(231,196,106,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { top: -150px; left: -80px; }
+    .hero::after { bottom: -170px; right: -70px; }
+    .avatar {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      background: linear-gradient(145deg, #292319, #050505 72%);
+      box-shadow: 0 0 24px rgba(231,196,106,.2), inset 0 0 18px rgba(231,196,106,.08);
+      font-size: 37px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .eyebrow {
+      margin: 0;
+      color: #c7b17a;
+      letter-spacing: 5px;
+      font-size: 11px;
+    }
+    h1 {
+      margin: 8px 0 0;
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-size: clamp(25px, 6vw, 34px);
+      text-shadow: 0 0 18px rgba(231,196,106,.2);
+    }
+    .sub {
+      color: #aaa;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin: 7px 0 12px;
+    }
+    .level {
+      display: inline-block;
+      margin: 7px 0 12px;
+      padding: 3px 17px;
+      color: #171107;
+      background: linear-gradient(110deg, #9b742d, #f5dc91, #b38b39);
+      border-radius: 30px;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 2px;
+      box-shadow: 0 0 22px rgba(231,196,106,.18);
+    }
+    .tags { margin-top: 8px; }
+    .tag {
+      display: inline-block;
+      border: 1px solid #8c6d2d;
+      border-radius: 20px;
+      padding: 4px 11px;
+      margin: 4px 2px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    main { width: min(780px, 100%); margin: 26px auto; padding: 0 15px; }
+    .card {
+      background: linear-gradient(145deg, rgba(25,25,25,.98), rgba(15,15,15,.98));
+      border: 1px solid #393020;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+      animation: rise .65s ease both;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+    .number { color: #927333; margin-right: 7px; }
+    .info { color: #ccc; margin: 5px 0; overflow-wrap: anywhere; }
+    .info strong { color: #eee; }
+    .quote {
+      margin: 12px 0 0;
+      padding: 12px 15px;
+      border-left: 2px solid var(--gold-2);
+      color: #d6ad4d;
+      font-style: italic;
+      background: rgba(179,139,57,.055);
+      border-radius: 0 8px 8px 0;
+    }
+    .motto {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 12px;
+      word-spacing: 5px;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 13px 16px;
+      margin-top: 13px;
+      border-radius: 9px;
+      background: linear-gradient(110deg, #9b742d, #f0d27e, #b38b39);
+      color: #090909;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .secondary {
+      display: block;
+      text-align: center;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid #80632c;
+      border-radius: 9px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 25px 15px 35px;
+      font-size: 12px;
+      border-top: 1px solid #292319;
+    }
+    footer strong { color: #b99a55; font-weight: 600; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="avatar" aria-label="Chữ viết tắt LT">LT</div>
+    <p class="eyebrow">PERSONAL PROFILE</p>
+    <h1>ĐINH LIÊM THANH</h1>
+    <p class="sub">TRẦN PHƯỚC THANH · MR. CHÚ ƠI</p>
+    <div class="level">LEVEL 50</div>
+    <div class="tags">
+      <span class="tag">TIKTOK USER</span>
+      <span class="tag">LIVE &amp; PK</span>
+      <span class="tag">DARK STYLE</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2><span class="number">01.</span>THÔNG TIN CÁ NHÂN</h2>
+      <p class="info"><strong>Họ tên:</strong> Đinh Liêm Thanh</p>
+      <p class="info"><strong>Tên thường gọi:</strong> Trần Phước Thanh</p>
+      <p class="info"><strong>Biệt danh:</strong> Mr. Chú Ơi</p>
+      <p class="info"><strong>TikTok:</strong> @nguoicuatikt0k</p>
+      <p class="info"><strong>Cấp độ TikTok:</strong> Level 50 (theo thông tin cung cấp)</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="number">02.</span>HOẠT ĐỘNG TIKTOK</h2>
+      <p class="info">Hoạt động giải trí trên TikTok, tham gia livestream, PK và giao lưu cùng cộng đồng.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="number">03.</span>GIAO LƯU CỘNG ĐỒNG</h2>
+      <p class="info">Những cái tên được nhắc đến: Aley, Lộc Phụ Hồ.</p>
+      <p class="info">Tài khoản khác được nhắc đến: Yến Thanh.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="number">04.</span>MR. CHÚ ƠI</h2>
+      <p class="info">Không thích ồn ào, chẳng cần phô trương. Không chạy theo sự chú ý. Sống theo cách riêng, giữ những điều đáng quý.</p>
+      <div class="quote">
+        Một mình không có nghĩa là cô độc.<br>
+        Im lặng không có nghĩa là không có câu chuyện.<br>
+        Có những nỗi niềm chỉ bản thân mới hiểu.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="number">05.</span>PHONG CÁCH CÁ NHÂN</h2>
+      <p class="motto">MYSTERIOUS · SILENT · NO DRAMA · DIFFERENT</p>
+      <p class="info">Cá tính, kín tiếng, chân thành và có dấu ấn riêng.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="number">06.</span>KẾT NỐI</h2>
+      <p class="info"><strong>TikTok ID:</strong> @nguoicuatikt0k</p>
+      <a class="btn" href="https://www.tiktok.com/@nguoicuatikt0k" target="_blank" rel="noopener noreferrer">TRUY CẬP TIKTOK ↗</a>
+      <a class="secondary" href="https://www.tiktok.com/@nguoicuatikt0k" target="_blank" rel="noopener noreferrer">Xem hồ sơ @nguoicuatikt0k</a>
+    </section>
+
+    <section class="card">
+      <h2><span class="number">07.</span>DANH TÍNH SỐ &amp; AN TOÀN MẠNG</h2>
+      <p class="info">Trang giới thiệu cá nhân về hoạt động trên mạng xã hội. Đây không phải trang thông tin hay kênh đại diện của cơ quan công an.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 <strong>DINH LIEM THANH</strong><br>
+    MR. CHÚ ƠI · PERSONAL PROFILE
+  </footer>
+</body>
+</html>
